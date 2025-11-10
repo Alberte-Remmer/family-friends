@@ -6,7 +6,7 @@ const FavoriteButton = ({ onClick, isFavorite }) => {
 
   return ( 
     <button 
-      className="w-10 h-10 bg-white/25 rounded-full shadow-md flex items-center justify-center  transition-all duration-200 "
+      className="w-10 h-10 bg-white/25 rounded-full shadow-md flex items-center justify-center  transition-all duration-200 cursor-pointer "
       onClick={onClick}
     >
       {isFavorite ? (
