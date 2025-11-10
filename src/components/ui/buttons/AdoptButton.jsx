@@ -4,7 +4,7 @@ const AdoptButton = ({ name, onClick, className = "" }) => {
       className={`w-full bg-red-400 text-white py-4 rounded-2xl font-semibold hover:bg-red-500 transition-colors cursor-pointer ${className}`}
       onClick={onClick}
     >
-      Adoptér {name}
+      Køb {name}
     </button>
   );
 };

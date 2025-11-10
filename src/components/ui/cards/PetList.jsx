@@ -1,14 +1,27 @@
+
 import Link from "next/link";
+import { Suspense } from "react";
 import Image from "next/image";
 import FavoriteButton from "../buttons/FavoriteButton";
 
-const PetList = ({name, breed, age, handleClick, isFavorite}) => {
-  return (
-    <>
-      <div className="shadow-md rounded-2xl relative">
+
+const PetList = ({toggleFavorite, favorites}) => {
+  return(
+    <Suspense>
+      <FetchProduct toggleFavorite={toggleFavorite} favorites={favorites} />  
+    </Suspense>
+  )
+};
+
+const FetchProduct = async ({toggleFavorite, favorites}) => {
+  const response = await fetch('https://dummyjson.com/products');
+  const {products} = await response.json();
+    return products.map((product) => (
+
+      <div className="shadow-md rounded-2xl relative" key={product.id}>
         <Image loading="eager"
-         alt="Cat" 
-         src="https://placecats.com/neo/300/200"
+         alt={product.title} 
+         src={product.thumbnail}
           width={300} 
           height={200} 
           className=" mb-2 w-[calc(100%+1rem)]max-w-none rounded-2xl" />
@@ -16,22 +29,21 @@ const PetList = ({name, breed, age, handleClick, isFavorite}) => {
         {/* Favorite button positioned absolutely */}
         <div className="absolute top-2 right-2">
           <FavoriteButton 
-            onClick={handleClick}
-            isFavorite={isFavorite}
+            onClick={() => toggleFavorite(product.id)}
+            isFavorite={favorites[product.id] || false}
           />
         </div>
         
         {/* Kun tekst området er klikbart */}
-        <Link href="/detalje">
+        <Link href={`/detalje/${product.id}`} key={product.id}>
           <div className="p-2 grid grid-cols-2 gap-2 cursor-pointer transition-colors rounded-b-2xl">
-            <h2 className="font-semibold">{name}</h2>
-            <p className="text-sm text-gray-500 text-right">{age}</p>
-            <p className="text-sm text-gray-500">{breed}</p>
+            <h2 className="font-semibold">{product.title}</h2>
+            <p className="text-sm text-gray-500 text-right">{product.price} USD</p>
+            <p className="text-sm text-gray-500">{product.brand ? product.brand : "Ukendt brand"}</p> 
           </div>
         </Link>
       </div>
-    </>
-  );
-};
+  ));
+}
 
 export default PetList;

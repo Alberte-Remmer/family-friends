@@ -10,9 +10,9 @@ const FavoriteButton = ({ onClick, isFavorite }) => {
       onClick={onClick}
     >
       {isFavorite ? (
-        <AiFillStar size={24} className="text-white" />
+        <AiFillStar size={24} className="text-yellow-400" />
       ) : (
-        <AiOutlineStar size={24} className="text-white" />
+        <AiOutlineStar size={24} className="text-gray-400" />
       )}
     </button>
   );
