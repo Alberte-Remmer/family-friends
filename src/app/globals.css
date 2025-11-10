@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+
+
+@theme inline {
+  --color-bg: #ffffff;
+}
+
+
+
+body {
+  background: var(--color-bg);
+}
