@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react";
+import {Suspense} from "react";
 import PetList from "@/components/ui/cards/PetList";
 import Link from "next/link";
 import Notification from "@/components/ui/icons/Notification";
@@ -13,14 +14,15 @@ export default function Home() {
 
   // State til favoritknap
   const [isFavorite, setIsFavorite] = useState({});
-  const toggleFavorite = (petName) => {
+  const toggleFavorite = (productID) => {
   setIsFavorite({ ...isFavorite, // Bevar de gamle værdier (Husker om dyrene er favoritter eller ej)
-    [petName]: !isFavorite[petName]}); //Læser udfra dyrenes navn og vender værdien
+    [productID]: !isFavorite[productID]}); //Læser udfra dyrenes navn og vender værdien
 };
   
   return (
-    <>
+    <Suspense fallback={<div>Loading...</div>}>
       <main>
+        
         <section className="flex gap-3 mb-8">
           <FilterButton
             text="Alle"
@@ -44,19 +46,21 @@ export default function Home() {
 
       
         <section className="grid grid-cols-2 gap-8 ">
-          <PetList name="Harry" breed="Yorkshire Terrier" age="Young" handleClick={() => toggleFavorite("Harry")} 
-  isFavorite={isFavorite["Harry"] || false} />
-          <PetList name="Pjercik" breed="Blandingsrace" age="2,5 år" handleClick={() => toggleFavorite("Pjercik")} 
+          <PetList 
+            toggleFavorite={toggleFavorite}
+            favorites={isFavorite} 
+          />
+          {/* <PetList name="Pjercik" breed="Blandingsrace" age="2,5 år" handleClick={() => toggleFavorite("Pjercik")} 
   isFavorite={isFavorite["Pjercik"] || false} />
           <PetList name="Whitney" breed="Britisk langhåret kat" age="2 mdr." handleClick={() => toggleFavorite("Whitney")} 
   isFavorite={isFavorite["Whitney"] || false} />
           <PetList name="Baggy" breed="Jack Russell terrier" age="4 mdr." handleClick={() => toggleFavorite("Baggy")} 
-  isFavorite={isFavorite["Baggy"] || false} />
+  isFavorite={isFavorite["Baggy"] || false} /> */}
         </section>
   
       </main>
 
       <nav className="fixed bottom-0 left-0 right-0 h-20 bg-white border-t border-gray-200"></nav>
-    </>
+    </Suspense>
   );
 }
