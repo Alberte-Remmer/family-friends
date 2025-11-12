@@ -1,5 +1,3 @@
-"use client"
-
 import Image from "next/image";
 import TagList from "@/components/ui/tags/TagList";
 import ShelterTag from "@/components/ui/tags/ShelterTag";
@@ -47,7 +45,7 @@ const product = await response.json();
         
         <AdoptButton 
           name={product.title} 
-          onClick={() => console.log("Adopt clicked!")} 
+          // onClick={() => console.log("Adopt clicked!")} 
         />
       </div>
        
