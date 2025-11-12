@@ -5,16 +5,23 @@ import Image from "next/image";
 import FavoriteButton from "../buttons/FavoriteButton";
 
 
-const PetList = ({toggleFavorite, favorites}) => {
+const PetList = ({category}) => {
   return(
-    <Suspense>
-      <FetchProduct toggleFavorite={toggleFavorite} favorites={favorites} />  
+    <Suspense fallback={<div>Loading products...</div>}>
+      <FetchProduct category={category}
+      //toggleFavorite={toggleFavorite} favorites={favorites} 
+      />  
     </Suspense>
   )
 };
 
-const FetchProduct = async ({toggleFavorite, favorites}) => {
-  const response = await fetch('https://dummyjson.com/products');
+const FetchProduct = async ({category}) => {
+  // "use server"
+const url = category
+    ? `https://dummyjson.com/products/category/${category}`
+    : "https://dummyjson.com/products";
+
+  const response = await fetch(url);
   const {products} = await response.json();
     return products.map((product) => (
 
@@ -29,8 +36,8 @@ const FetchProduct = async ({toggleFavorite, favorites}) => {
         {/* Favorite button positioned absolutely */}
         <div className="absolute top-2 right-2">
           <FavoriteButton 
-            onClick={() => toggleFavorite(product.id)}
-            isFavorite={favorites[product.id] || false}
+            // onClick={() => toggleFavorite(product.id)}
+            // isFavorite={favorites[product.id] || false}
           />
         </div>
         
