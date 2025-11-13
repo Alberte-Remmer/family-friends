@@ -4,6 +4,7 @@ import ShelterTag from "@/components/ui/tags/ShelterTag";
 import AdoptButton from "@/components/ui/buttons/AdoptButton";
 import BackButton from "@/components/ui/buttons/BackButton";
 import {Suspense} from "react";
+import FavoriteButton from "@/components/ui/buttons/FavoriteButton";
 
 export default function detalje({params}) {
   return (
@@ -20,7 +21,7 @@ async function DetaljeContent({params}) {
   
   return (
     <main className="min-h-screen bg-white">
-      
+      <FavoriteButton id={product.id} />
     {/* Hero sektion med billede og tilbage-knap */}
     <div className="relative">
       <Image 

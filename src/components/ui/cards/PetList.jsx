@@ -35,7 +35,7 @@ const url = category
         
         {/* Favorite button positioned absolutely */}
         <div className="absolute top-2 right-2">
-          <FavoriteButton 
+          <FavoriteButton id={product.id}
             // onClick={() => toggleFavorite(product.id)}
             // isFavorite={favorites[product.id] || false}
           />
