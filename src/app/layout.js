@@ -16,8 +16,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
+    // Man kan sætte suppressHydrationWarning på body for at undgå hydration warnings 
     <html lang="en">
-      <body className={`${manrope.variable} antialiased`}>
+      <body suppressHydrationWarning className={`${manrope.variable} antialiased`}>
         <div className="mx-4">
           <Header />
           {children}
